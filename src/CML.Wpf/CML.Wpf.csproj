@@ -11,9 +11,9 @@
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\CML.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>0.0.1</Version>
+    <AssemblyVersion>0.0.1.0</AssemblyVersion>
+    <FileVersion>0.0.1.0</FileVersion>
     <AssemblyTitle>Cat Minecraft Launcher</AssemblyTitle>
     <Product>CML · Cat Minecraft Launcher</Product>
     <Description>A lightweight Minecraft launcher with multi-instance management.</Description>

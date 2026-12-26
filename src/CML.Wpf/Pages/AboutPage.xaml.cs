@@ -9,7 +9,7 @@ public partial class AboutPage : UserControl, IStatusConsumer{
         InitializeComponent();
         // 版本号取自程序集信息，避免发版时忘记改文案
         var ver = Assembly.GetExecutingAssembly().GetName().Version;
-        VersionText.Text = $"v{ver?.ToString(3) ?? "1.0.0"} （Beta Version）";
+        VersionText.Text = $"v{ver?.ToString(3) ?? "0.0.1"} （Beta Version）";
         EnvText.Text = $".NET {Environment.Version} · {RuntimeInformation.OSDescription} · {RuntimeInformation.ProcessArchitecture}";
     }
 
