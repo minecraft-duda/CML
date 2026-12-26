@@ -1,0 +1,84 @@
+﻿<UserControl x:Class="CML.Wpf.Pages.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="760" HorizontalAlignment="Left" Margin="24,18,24,20">
+
+            <Border Style="{StaticResource CardBorder}" Padding="24">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Width="52" Height="52" Source="/Assets/CML.png">
+                            <Image.Clip>
+                                <RectangleGeometry Rect="0,0,52,52" RadiusX="14" RadiusY="14"/>
+                            </Image.Clip>
+                        </Image>
+                        <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="CML" Style="{StaticResource TtH1}"/>
+                            <TextBlock Style="{StaticResource TtMeta}" Margin="0,3,0,0"
+                                       Text="Cat Minecraft Launcher"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,14,0,0" TextWrapping="Wrap"
+                               Text="一个 Minecraft 启动器：多实例管理、离线与微软登录、原版 / Fabric / Forge / NeoForge 一键安装、Mod 与整合包下载。"/>
+                    <Border Style="{StaticResource DividerBorder}" Margin="0,16"/>
+                    <TextBlock x:Name="VersionText" Style="{StaticResource TtMeta}" Text="v1.0.0"/>
+                    <TextBlock x:Name="EnvText" Style="{StaticResource TtCaption}" Margin="0,6,0,0"
+                               TextWrapping="Wrap" Foreground="{StaticResource Text3Brush}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" Padding="24" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Text="制作人员" Style="{StaticResource TtH2}"/>
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="杜达" Style="{StaticResource TtH3}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource TtCaption}" Margin="16,2,0,2"
+                                   Text="CML 的开发者！"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="clean" Style="{StaticResource TtH3}"
+                                   VerticalAlignment="Center" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource TtCaption}" Margin="16,10,0,2"
+                                   Text="提供界面 UI 设计和个性化主题！"/>
+
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal"
+                                    VerticalAlignment="Center" Margin="0,8,0,0">
+                            <Image Width="18" Height="18" Source="/Assets/PCL2.png">
+                                <Image.Clip>
+                                    <RectangleGeometry Rect="0,0,18,18" RadiusX="4" RadiusY="4"/>
+                                </Image.Clip>
+                            </Image>
+                            <TextBlock Text="PCL" Style="{StaticResource TtH3}"
+                                       VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource TtCaption}" Margin="16,10,0,2"
+                                   TextWrapping="Wrap"
+                                   Text="借鉴了 PCL（Plain Craft Launcher）的部分开源源代码，致谢其开源贡献。"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" Padding="24" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Text="致谢与声明" Style="{StaticResource TtH2}"/>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,10,0,0" TextWrapping="Wrap"
+                               Text="下载镜像感谢 BMCLAPI（bmclapi2.bangbang93.com）与 MCIM（mod.mcimirror.top）提供加速服务。"/>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Text="Minecraft 版权归 Mojang Studios / Microsoft 所有。CML 与之无隶属关系，不分发任何游戏文件，仅作为第三方启动器按官方清单下载资源。"/>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Text="本程序使用AI辅助开发，完全免费，源代码仅用于借鉴。"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

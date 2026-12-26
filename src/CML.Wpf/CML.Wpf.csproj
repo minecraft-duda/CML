@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>CML.Wpf</RootNamespace>
+    <AssemblyName>CML</AssemblyName>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\CML.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyTitle>Cat Minecraft Launcher</AssemblyTitle>
+    <Product>CML · Cat Minecraft Launcher</Product>
+    <Description>A lightweight Minecraft launcher with multi-instance management.</Description>
+    <Copyright>Copyright © 2026 杜达</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\CML.ico"/>
+    <Resource Include="Assets\CML.png"/>
+    <Resource Include="Assets\PCL2.png"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CML.Core\CML.Core.csproj" />
+  </ItemGroup>
+
+</Project>

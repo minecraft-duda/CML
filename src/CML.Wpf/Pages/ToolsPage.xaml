@@ -1,0 +1,174 @@
+<UserControl x:Class="CML.Wpf.Pages.ToolsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24,18,24,20">
+
+        <!-- 入口三卡片 -->
+        <Grid x:Name="EntryPanel">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Padding="20" Margin="0,40,0,0" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left" Cursor="Hand" Click="EntryServer_Click">
+                <StackPanel>
+                    <Border Width="52" Height="52" CornerRadius="14" HorizontalAlignment="Left"
+                            Background="{StaticResource AccentGlassBrush}" Padding="12">
+                        <Path Stretch="Uniform" Fill="{StaticResource AccentPressBrush}"
+                              Data="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 3v11h16V7H4zm2 11h12v-2H6v2z"/>
+                    </Border>
+                    <TextBlock Text="服务器状态" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,4,0,0"
+                               Text="查询 Java 版服务器在线状态：MOTD、版本、在线人数与延迟"/>
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="2" Padding="20" Margin="0,40,0,0" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left" Cursor="Hand" Click="EntryPlayer_Click">
+                <StackPanel>
+                    <Border Width="52" Height="52" CornerRadius="14" HorizontalAlignment="Left"
+                            Background="{StaticResource AccentGlassBrush}" Padding="12">
+                        <Path Stretch="Uniform" Fill="{StaticResource AccentPressBrush}"
+                              Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </Border>
+                    <TextBlock Text="玩家查询" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,4,0,0"
+                               Text="查正版玩家 UUID 与头像；离线名自动按 OfflinePlayer 规则计算 UUID"/>
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="4" Padding="20" Margin="0,40,0,0" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left" Cursor="Hand" Click="EntryBackup_Click">
+                <StackPanel>
+                    <Border Width="52" Height="52" CornerRadius="14" HorizontalAlignment="Left"
+                            Background="{StaticResource AccentGlassBrush}" Padding="12">
+                        <Path Stretch="Uniform" Fill="{StaticResource AccentPressBrush}"
+                              Data="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-5-2c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/>
+                    </Border>
+                    <TextBlock Text="存档备份" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,4,0,0"
+                               Text="把实例的存档打包成 zip，存到游戏目录的 backups 文件夹"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- 服务器状态 -->
+        <StackPanel x:Name="ServerPanel" Visibility="Collapsed">
+            <Button Style="{StaticResource GhostButton}" Content="← 返回工具箱"
+                    HorizontalAlignment="Left" Padding="10,5" FontSize="11.5" Click="Back_Click"/>
+            <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="服务器地址" Style="{StaticResource TtLabel}"/>
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ServerBox" FontSize="12.5" Padding="12,9"
+                                 VerticalContentAlignment="Center" KeyDown="ServerBox_KeyDown"/>
+                        <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="查询"
+                                x:Name="ServerQueryBtn" Padding="18,8" FontSize="12" Margin="10,0,0,0" Click="ServerQuery_Click"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource TtMeta}" Margin="0,6,0,0"
+                               Text="支持 host、host:port，例如 hypixel.net 或 mc.hypixel.net:25565"/>
+
+                    <Border x:Name="ServerResult" Style="{StaticResource InsetBorder}" Padding="16"
+                            Margin="0,14,0,0" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="64" Height="64" CornerRadius="10" Background="{StaticResource AccentGlassBrush}">
+                                <Grid>
+                                    <Path Stretch="Uniform" Margin="14" Fill="{StaticResource AccentBrush}"
+                                          Data="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <Image x:Name="ServerIcon" Stretch="Uniform"/>
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="ServerMotdText" TextWrapping="Wrap" FontSize="13"/>
+                                <TextBlock x:Name="ServerMetaText" Style="{StaticResource TtMeta}" Margin="0,5,0,0"/>
+                                <TextBlock x:Name="ServerPlayersText" Style="{StaticResource TtMeta}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 玩家查询 -->
+        <StackPanel x:Name="PlayerPanel" Visibility="Collapsed">
+            <Button Style="{StaticResource GhostButton}" Content="← 返回工具箱"
+                    HorizontalAlignment="Left" Padding="10,5" FontSize="11.5" Click="Back_Click"/>
+            <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="玩家名" Style="{StaticResource TtLabel}"/>
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="PlayerBox" FontSize="12.5" Padding="12,9"
+                                 VerticalContentAlignment="Center" KeyDown="PlayerBox_KeyDown"/>
+                        <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="查询"
+                                x:Name="PlayerQueryBtn" Padding="18,8" FontSize="12" Margin="10,0,0,0" Click="PlayerQuery_Click"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource TtMeta}" Margin="0,6,0,0"
+                               Text="正版玩家显示 Mojang 官方 UUID 与头像；查不到时按离线规则计算 UUID"/>
+
+                    <Border x:Name="PlayerResult" Style="{StaticResource InsetBorder}" Padding="16"
+                            Margin="0,14,0,0" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="64" Height="64" CornerRadius="10" Background="{StaticResource AccentGlassBrush}">
+                                <Grid>
+                                    <Path Stretch="Uniform" Margin="14" Fill="{StaticResource AccentBrush}"
+                                          Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    <Image x:Name="PlayerIcon" Stretch="Uniform"/>
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="PlayerNameText" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="PlayerTypeText" FontSize="10.5" Margin="8,0,0,0"
+                                               VerticalAlignment="Center" Foreground="{StaticResource AccentPressBrush}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="PlayerUuidText" Style="{StaticResource TtMeta}" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="2" Style="{StaticResource GhostButton}" Content="下载头像"
+                                    x:Name="SaveAvatarBtn" Padding="12,6" FontSize="11.5" VerticalAlignment="Center"
+                                    Click="SaveAvatar_Click"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 存档备份 -->
+        <StackPanel x:Name="BackupPanel" Visibility="Collapsed">
+            <Button Style="{StaticResource GhostButton}" Content="← 返回工具箱"
+                    HorizontalAlignment="Left" Padding="10,5" FontSize="11.5" Click="Back_Click"/>
+            <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,12,0,0" MaxWidth="640" HorizontalAlignment="Left">
+                <StackPanel>
+                    <TextBlock Text="选择实例" Style="{StaticResource TtLabel}"/>
+                    <ComboBox x:Name="BackupInstanceBox" FontSize="12.5" Margin="0,6,0,0" MinWidth="360"
+                              HorizontalAlignment="Left"/>
+                    <Button Style="{StaticResource PrimaryButton}" Content="立即备份"
+                            x:Name="BackupBtn" Padding="18,8" FontSize="12" Margin="0,14,0,0"
+                            HorizontalAlignment="Left" Click="Backup_Click"/>
+                    <TextBlock Style="{StaticResource TtMeta}" Margin="0,10,0,0" x:Name="BackupMetaText"
+                               Text="备份内容为实例目录下的 saves 文件夹，输出到游戏目录的 backups 文件夹"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,107 @@
+<UserControl x:Class="CML.Wpf.Pages.InstanceManagePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24,18,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 实例信息与操作 -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="18,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="NameText" Style="{StaticResource TtH2}" VerticalAlignment="Center" Text="-"/>
+                        <Border Style="{StaticResource ChipAccent}" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="LoaderText" Foreground="{StaticResource AccentPressBrush}" FontSize="10.5"/>
+                        </Border>
+                        <Border x:Name="BaseChip" Style="{StaticResource ChipBorder}" Margin="6,0,0,0"
+                                VerticalAlignment="Center" Visibility="Collapsed">
+                            <TextBlock x:Name="BaseText" Foreground="{StaticResource Text2Brush}" FontSize="10.5"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock x:Name="DirText" Style="{StaticResource TtMeta}" Margin="0,4,0,0"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource GhostButton}" Content="返回" Padding="12,5" FontSize="11.5"
+                            Click="Back_Click"/>
+                    <Button Style="{StaticResource GhostButton}" Content="重命名" Padding="12,5" FontSize="11.5"
+                            Margin="8,0,0,0" Click="Rename_Click"/>
+                    <Button Style="{StaticResource GhostButton}" Content="修改加载器" Padding="12,5" FontSize="11.5"
+                            Margin="8,0,0,0" Click="ModifyLoader_Click"/>
+                    <Button Style="{StaticResource DangerButton}" Content="删除实例" Padding="12,5" FontSize="11.5"
+                            Margin="8,0,0,0" Click="Delete_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="1" x:Name="ModCountText" Style="{StaticResource TtMeta}" Margin="2,14,0,8"/>
+
+        <!-- mod 列表（ScrollViewer 必须在星号行内才能滚动） -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ItemsControl x:Name="ModItems">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardLift}" Padding="14,10" Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Width="40" Height="40" CornerRadius="10" Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            Background="{StaticResource AccentGlassBrush}">
+                                        <Grid>
+                                            <Path Stretch="Uniform" Margin="10" Visibility="{Binding FallbackVisibility}"
+                                                  Fill="{StaticResource AccentBrush}"
+                                                  Data="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/>
+                                            <Image Source="{Binding IconSource}" Stretch="UniformToFill"
+                                                   Visibility="{Binding IconVisibility}">
+                                                <Image.Clip>
+                                                    <RectangleGeometry Rect="0,0,40,40" RadiusX="10" RadiusY="10"/>
+                                                </Image.Clip>
+                                            </Image>
+                                        </Grid>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"/>
+                                            <Border Style="{StaticResource ChipAccent}" Margin="8,0,0,0"
+                                                    VerticalAlignment="Center" Visibility="{Binding VersionVisibility}">
+                                                <TextBlock Text="{Binding VersionLabel}" FontSize="10.5"
+                                                           Foreground="{StaticResource AccentPressBrush}"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Style="{StaticResource TtMeta}" Margin="0,2,0,0"
+                                                   Text="{Binding Meta}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Style="{StaticResource TtCaption}" Margin="0,4,0,0" MaxHeight="34"
+                                                   Text="{Binding Description}" TextTrimming="CharacterEllipsis"
+                                                   Visibility="{Binding DescVisibility}"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Content="查看信息"
+                                            Padding="14,6" FontSize="11.5" VerticalAlignment="Center"
+                                            Tag="{Binding}" Click="ViewInfo_Click"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Name="EmptyText" Style="{StaticResource TtEmpty}" HorizontalAlignment="Center"
+                           Margin="0,40,0,40" Text="该实例没有安装 Mod" Visibility="Collapsed"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
