@@ -93,7 +93,7 @@
 
                             <!-- 导航 -->
                             <StackPanel DockPanel.Dock="Top" Margin="14,14,14,0">
-                                <RadioButton x:Name="NavLaunch" Style="{StaticResource NavRadio}"
+                                <RadioButton x:Name="NavLaunch" Style="{StaticResource NavRadio}" AutomationProperties.Name="启动"
                                              GroupName="nav" Checked="Nav_Checked" Tag="launch">
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
                                         <Path Width="16" Height="16" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
@@ -101,7 +101,7 @@
                                         <TextBlock Text="启动" VerticalAlignment="Center" Margin="11,0,0,0"/>
                                     </StackPanel>
                                 </RadioButton>
-                                <RadioButton x:Name="NavDownload" Style="{StaticResource NavRadio}"
+                                <RadioButton x:Name="NavDownload" Style="{StaticResource NavRadio}" AutomationProperties.Name="下载游戏"
                                              GroupName="nav" Checked="Nav_Checked" Tag="download">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="16" Height="16" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
@@ -109,7 +109,7 @@
                                         <TextBlock Text="下载游戏" VerticalAlignment="Center" Margin="11,0,0,0"/>
                                     </StackPanel>
                                 </RadioButton>
-                                <RadioButton x:Name="NavMods" Style="{StaticResource NavRadio}"
+                                <RadioButton x:Name="NavMods" Style="{StaticResource NavRadio}" AutomationProperties.Name="资源下载"
                                              GroupName="nav" Checked="Nav_Checked" Tag="mods">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="16" Height="16" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
@@ -117,7 +117,7 @@
                                         <TextBlock Text="资源下载" VerticalAlignment="Center" Margin="11,0,0,0"/>
                                     </StackPanel>
                                 </RadioButton>
-                                <RadioButton x:Name="NavStorage" Style="{StaticResource NavRadio}"
+                                <RadioButton x:Name="NavStorage" Style="{StaticResource NavRadio}" AutomationProperties.Name="存储"
                                              GroupName="nav" Checked="Nav_Checked" Tag="storage">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="16" Height="16" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
@@ -125,7 +125,7 @@
                                         <TextBlock Text="存储" VerticalAlignment="Center" Margin="11,0,0,0"/>
                                     </StackPanel>
                                 </RadioButton>
-                                <RadioButton x:Name="NavTools" Style="{StaticResource NavRadio}"
+                                <RadioButton x:Name="NavTools" Style="{StaticResource NavRadio}" AutomationProperties.Name="工具箱"
                                              GroupName="nav" Checked="Nav_Checked" Tag="tools">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="16" Height="16" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
@@ -133,7 +133,7 @@
                                         <TextBlock Text="工具箱" VerticalAlignment="Center" Margin="11,0,0,0"/>
                                     </StackPanel>
                                 </RadioButton>
-                                <RadioButton x:Name="NavSettings" Style="{StaticResource NavRadio}"
+                                <RadioButton x:Name="NavSettings" Style="{StaticResource NavRadio}" AutomationProperties.Name="设置"
                                              GroupName="nav" Checked="Nav_Checked" Tag="settings">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="16" Height="16" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
@@ -141,7 +141,7 @@
                                         <TextBlock Text="设置" VerticalAlignment="Center" Margin="11,0,0,0"/>
                                     </StackPanel>
                                 </RadioButton>
-                                <RadioButton x:Name="NavAbout" Style="{StaticResource NavRadio}"
+                                <RadioButton x:Name="NavAbout" Style="{StaticResource NavRadio}" AutomationProperties.Name="关于"
                                              GroupName="nav" Checked="Nav_Checked" Tag="about">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="16" Height="16" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
