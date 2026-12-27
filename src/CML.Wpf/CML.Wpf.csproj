@@ -11,9 +11,9 @@
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\CML.ico</ApplicationIcon>
-    <Version>0.0.1</Version>
-    <AssemblyVersion>0.0.1.0</AssemblyVersion>
-    <FileVersion>0.0.1.0</FileVersion>
+    <Version>0.0.2</Version>
+    <AssemblyVersion>0.0.2.0</AssemblyVersion>
+    <FileVersion>0.0.2.0</FileVersion>
     <AssemblyTitle>Cat Minecraft Launcher</AssemblyTitle>
     <Product>CML · Cat Minecraft Launcher</Product>
     <Description>A lightweight Minecraft launcher with multi-instance management.</Description>
@@ -24,6 +24,12 @@
     <Resource Include="Assets\CML.ico"/>
     <Resource Include="Assets\CML.png"/>
     <Resource Include="Assets\PCL2.png"/>
+    <Resource Include="Assets\clean.jpg"/>
+    <Resource Include="Assets\杜达.jpg"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
   </ItemGroup>
 
   <ItemGroup>

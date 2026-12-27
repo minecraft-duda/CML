@@ -1,164 +1,162 @@
-﻿<!--
+<!--
   ============================================================================
-    CML 设计令牌 —— 「液态玻璃」(Liquid Glass)
-    从 CML.App（Avalonia, 设计：clean）的 Theme.axaml 转换为 WPF。
+    CML 设计令牌 —— 「Midnight Glass」深空玻璃（v0.0.2 全新现代化主题）
   ============================================================================
-  玻璃四要素：
-    1. 半透明渐变填充（左上更透亮、右下略沉）
-    2. 渐变描边（左上近纯白受光边、右下泛青背光边）
-    3. 顶边高光 + 柔和落影（卡片样式的 DropShadowEffect）
-    4. 主按钮上的「釉」（PART_Sheen 模板元素）
+  设计语言：
+    1. 深空蓝黑底色 + 极光光斑，卡片用低透明度白色叠层做「玻璃」层次
+    2. 渐变描边：受光边亮、背光边泛青/靛
+    3. 主色由青 (#22D3EE) 过渡到靛 (#4F46E5)，按钮带顶部釉面高光
+    4. 文字三级层级，保证深色底上的可读性
   极光背景（4 个超大径向光斑）在 MainWindow 中铺设，光斑中心落在窗口之外。
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!-- ==================== 底色与极光光斑 ==================== -->
-  <SolidColorBrush x:Key="AppBgBrush" Color="#F2F7FC"/>
+  <SolidColorBrush x:Key="AppBgBrush" Color="#0A0E1A"/>
 
   <RadialGradientBrush x:Key="BlobCyanBrush">
-    <GradientStop Color="#8022D3EE" Offset="0"/>
-    <GradientStop Color="#4D22D3EE" Offset="0.45"/>
+    <GradientStop Color="#7022D3EE" Offset="0"/>
+    <GradientStop Color="#3822D3EE" Offset="0.45"/>
     <GradientStop Color="#0022D3EE" Offset="1"/>
   </RadialGradientBrush>
 
   <RadialGradientBrush x:Key="BlobBlueBrush">
-    <GradientStop Color="#705B8DEF" Offset="0"/>
-    <GradientStop Color="#3D5B8DEF" Offset="0.45"/>
-    <GradientStop Color="#005B8DEF" Offset="1"/>
+    <GradientStop Color="#666366F1" Offset="0"/>
+    <GradientStop Color="#336366F1" Offset="0.45"/>
+    <GradientStop Color="#006366F1" Offset="1"/>
   </RadialGradientBrush>
 
   <RadialGradientBrush x:Key="BlobTealBrush">
-    <GradientStop Color="#702DD4BF" Offset="0"/>
-    <GradientStop Color="#382DD4BF" Offset="0.5"/>
+    <GradientStop Color="#552DD4BF" Offset="0"/>
+    <GradientStop Color="#2A2DD4BF" Offset="0.5"/>
     <GradientStop Color="#002DD4BF" Offset="1"/>
   </RadialGradientBrush>
 
   <RadialGradientBrush x:Key="BlobVioletBrush">
-    <GradientStop Color="#5CA78BFA" Offset="0"/>
-    <GradientStop Color="#2EA78BFA" Offset="0.5"/>
+    <GradientStop Color="#5AA78BFA" Offset="0"/>
+    <GradientStop Color="#2AA78BFA" Offset="0.5"/>
     <GradientStop Color="#00A78BFA" Offset="1"/>
   </RadialGradientBrush>
 
   <!-- ==================== 玻璃填充 ==================== -->
-  <!-- 主面板（卡片/侧栏/页头）。左上更亮、右下略沉，模拟受光。 -->
+  <!-- 主面板（卡片/页头）：白色低透明度叠在深色底上，左上略亮。 -->
   <LinearGradientBrush x:Key="GlassBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#B8FFFFFF" Offset="0"/>
-    <GradientStop Color="#A6FFFFFF" Offset="0.5"/>
-    <GradientStop Color="#94FFFFFF" Offset="1"/>
+    <GradientStop Color="#16FFFFFF" Offset="0"/>
+    <GradientStop Color="#10FFFFFF" Offset="0.5"/>
+    <GradientStop Color="#0AFFFFFF" Offset="1"/>
   </LinearGradientBrush>
 
-  <!-- 弹窗：要压住后面的界面，所以更实一点（读文字优先）。 -->
+  <!-- 弹窗：接近不透明的深色，读文字优先。 -->
   <LinearGradientBrush x:Key="GlassStrongBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#F0FFFFFF" Offset="0"/>
-    <GradientStop Color="#E0FFFFFF" Offset="0.55"/>
-    <GradientStop Color="#D0FFFFFF" Offset="1"/>
+    <GradientStop Color="#FA171F33" Offset="0"/>
+    <GradientStop Color="#F5121828" Offset="0.55"/>
+    <GradientStop Color="#F00E1320" Offset="1"/>
   </LinearGradientBrush>
 
-  <!-- 内嵌区（卡片里的小块：表单区块、账号行）。比卡片更透一点，做出层次。 -->
+  <!-- 内嵌区（卡片里的小块）：比卡片再淡一层。 -->
   <LinearGradientBrush x:Key="GlassSoftBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#94FFFFFF" Offset="0"/>
-    <GradientStop Color="#73FFFFFF" Offset="1"/>
+    <GradientStop Color="#10FFFFFF" Offset="0"/>
+    <GradientStop Color="#08FFFFFF" Offset="1"/>
   </LinearGradientBrush>
 
-  <!-- 侧边栏：比内容区略实，白色卡片浮在它上面才有层次。 -->
+  <!-- 侧边栏：比内容区更深，白色卡片浮在它上面才有层次。 -->
   <LinearGradientBrush x:Key="GlassSidebarBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#B3FFFFFF" Offset="0"/>
-    <GradientStop Color="#8CFFFFFF" Offset="1"/>
+    <GradientStop Color="#D90C1120" Offset="0"/>
+    <GradientStop Color="#CC090D18" Offset="1"/>
   </LinearGradientBrush>
 
-  <!-- 按钮按下时的「压实感」：比悬停更实一点，但仍然透。 -->
-  <SolidColorBrush x:Key="GlassPressBrush" Color="#D9FFFFFF"/>
+  <!-- 按钮按下时的「压实感」 -->
+  <SolidColorBrush x:Key="GlassPressBrush" Color="#2BFFFFFF"/>
 
-  <!-- 输入框：半透明白，hover / 聚焦逐步加实。 -->
-  <SolidColorBrush x:Key="InputBrush" Color="#80FFFFFF"/>
-  <SolidColorBrush x:Key="InputHoverBrush" Color="#A6FFFFFF"/>
-  <SolidColorBrush x:Key="InputFocusBrush" Color="#CCFFFFFF"/>
+  <!-- 输入框：半透明白，hover / 聚焦逐步加亮。 -->
+  <SolidColorBrush x:Key="InputBrush" Color="#12FFFFFF"/>
+  <SolidColorBrush x:Key="InputHoverBrush" Color="#1EFFFFFF"/>
+  <SolidColorBrush x:Key="InputFocusBrush" Color="#28FFFFFF"/>
 
-  <!-- 下拉/提示这类「浮层」：接近不透明，留一点冷调。 -->
-  <SolidColorBrush x:Key="OverlayBrush" Color="#F2FFFFFF"/>
+  <!-- 下拉/提示这类「浮层」：接近不透明的深色。 -->
+  <SolidColorBrush x:Key="OverlayBrush" Color="#F7182033"/>
 
-  <!-- 滚动条：轨道全透明，滑块半透明深色。 -->
-  <SolidColorBrush x:Key="ScrollThumbBrush" Color="#3D0B1220"/>
-  <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#590B1220"/>
-  <SolidColorBrush x:Key="ScrollThumbPressBrush" Color="#730B1220"/>
+  <!-- 滚动条：轨道全透明，滑块半透明亮色。 -->
+  <SolidColorBrush x:Key="ScrollThumbBrush" Color="#33FFFFFF"/>
+  <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#4DFFFFFF"/>
+  <SolidColorBrush x:Key="ScrollThumbPressBrush" Color="#66FFFFFF"/>
 
   <!-- ==================== 玻璃描边 ==================== -->
   <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#FFFFFFFF" Offset="0"/>
-    <GradientStop Color="#99FFFFFF" Offset="0.42"/>
-    <GradientStop Color="#66A5F3FC" Offset="1"/>
+    <GradientStop Color="#3AFFFFFF" Offset="0"/>
+    <GradientStop Color="#1CFFFFFF" Offset="0.45"/>
+    <GradientStop Color="#3322D3EE" Offset="1"/>
   </LinearGradientBrush>
 
   <LinearGradientBrush x:Key="GlassBorderSoftBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#D9FFFFFF" Offset="0"/>
-    <GradientStop Color="#59A5F3FC" Offset="1"/>
+    <GradientStop Color="#2EFFFFFF" Offset="0"/>
+    <GradientStop Color="#1A22D3EE" Offset="1"/>
   </LinearGradientBrush>
 
   <!-- ==================== 中性色 ==================== -->
-  <SolidColorBrush x:Key="SurfaceBrush" Color="#E6FFFFFF"/>
-  <SolidColorBrush x:Key="SurfaceAltBrush" Color="#D9F1F6FB"/>
-  <SolidColorBrush x:Key="SurfaceSoftBrush" Color="#CCF7FAFD"/>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#E6161E30"/>
+  <SolidColorBrush x:Key="SurfaceAltBrush" Color="#D91A2236"/>
+  <SolidColorBrush x:Key="SurfaceSoftBrush" Color="#CC1A2236"/>
 
-  <SolidColorBrush x:Key="LineBrush" Color="#CCDCE6F2"/>
-  <!-- 分割线 / 进度条轨道：玻璃面上用半透明深色比实心浅灰清楚。 -->
-  <SolidColorBrush x:Key="LineSoftBrush" Color="#260B1220"/>
+  <SolidColorBrush x:Key="LineBrush" Color="#26FFFFFF"/>
+  <SolidColorBrush x:Key="LineSoftBrush" Color="#1AFFFFFF"/>
 
   <!-- ==================== 文字 ==================== -->
-  <SolidColorBrush x:Key="TextBrush" Color="#0B1220"/>
-  <SolidColorBrush x:Key="Text2Brush" Color="#42506B"/>
-  <SolidColorBrush x:Key="Text3Brush" Color="#8A97AD"/>
+  <SolidColorBrush x:Key="TextBrush" Color="#F3F6FC"/>
+  <SolidColorBrush x:Key="Text2Brush" Color="#A9B4CA"/>
+  <SolidColorBrush x:Key="Text3Brush" Color="#6C7890"/>
   <SolidColorBrush x:Key="TextOnAccentBrush" Color="#FFFFFFFF"/>
 
-  <!-- ==================== 主色（青） ==================== -->
-  <SolidColorBrush x:Key="AccentBrush" Color="#0891B2"/>
-  <SolidColorBrush x:Key="AccentHoverBrush" Color="#06B6D4"/>
-  <SolidColorBrush x:Key="AccentPressBrush" Color="#0E7490"/>
-  <SolidColorBrush x:Key="AccentSoftBrush" Color="#5CD6F4FB"/>
-  <SolidColorBrush x:Key="AccentLineBrush" Color="#7DD3E8"/>
+  <!-- ==================== 主色（青 → 靛） ==================== -->
+  <SolidColorBrush x:Key="AccentBrush" Color="#22D3EE"/>
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#67E8F9"/>
+  <SolidColorBrush x:Key="AccentPressBrush" Color="#67E8F9"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#2622D3EE"/>
+  <SolidColorBrush x:Key="AccentLineBrush" Color="#5522D3EE"/>
 
   <LinearGradientBrush x:Key="PrimaryFillBrush" StartPoint="0,0" EndPoint="1,1">
     <GradientStop Color="#22D3EE" Offset="0"/>
-    <GradientStop Color="#0891B2" Offset="1"/>
+    <GradientStop Color="#4F46E5" Offset="1"/>
   </LinearGradientBrush>
 
   <LinearGradientBrush x:Key="PrimaryFillHoverBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#3DDDF5" Offset="0"/>
-    <GradientStop Color="#0AA2C4" Offset="1"/>
+    <GradientStop Color="#38BDF8" Offset="0"/>
+    <GradientStop Color="#6366F1" Offset="1"/>
   </LinearGradientBrush>
 
   <LinearGradientBrush x:Key="PrimaryFillPressBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#0E7490" Offset="0"/>
-    <GradientStop Color="#0B5F76" Offset="1"/>
+    <GradientStop Color="#0891B2" Offset="0"/>
+    <GradientStop Color="#4338CA" Offset="1"/>
   </LinearGradientBrush>
 
   <!-- 选中态：浅青玻璃 -->
   <LinearGradientBrush x:Key="AccentGlassBrush" StartPoint="0,0" EndPoint="1,1">
-    <GradientStop Color="#66CFFAFE" Offset="0"/>
-    <GradientStop Color="#45A5F3FC" Offset="1"/>
+    <GradientStop Color="#3322D3EE" Offset="0"/>
+    <GradientStop Color="#266366F1" Offset="1"/>
   </LinearGradientBrush>
 
   <!-- 启动页「大版本号」的渐变字刷。 -->
   <LinearGradientBrush x:Key="VersionTextBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Color="#0E7490" Offset="0"/>
-    <GradientStop Color="#0891B2" Offset="0.55"/>
-    <GradientStop Color="#22D3EE" Offset="1"/>
+    <GradientStop Color="#67E8F9" Offset="0"/>
+    <GradientStop Color="#22D3EE" Offset="0.5"/>
+    <GradientStop Color="#818CF8" Offset="1"/>
   </LinearGradientBrush>
 
   <!-- ==================== 状态色 ==================== -->
-  <SolidColorBrush x:Key="DangerBrush" Color="#DC2626"/>
-  <SolidColorBrush x:Key="DangerSoftBrush" Color="#5CFCE9E9"/>
-  <SolidColorBrush x:Key="DangerLineBrush" Color="#CCF5B5B5"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#F87171"/>
+  <SolidColorBrush x:Key="DangerSoftBrush" Color="#26F87171"/>
+  <SolidColorBrush x:Key="DangerLineBrush" Color="#66F87171"/>
 
-  <SolidColorBrush x:Key="WarnBrush" Color="#B45309"/>
-  <SolidColorBrush x:Key="WarnSoftBrush" Color="#5CFDF2DC"/>
-  <SolidColorBrush x:Key="WarnLineBrush" Color="#CCF0D399"/>
+  <SolidColorBrush x:Key="WarnBrush" Color="#FBBF24"/>
+  <SolidColorBrush x:Key="WarnSoftBrush" Color="#26FBBF24"/>
+  <SolidColorBrush x:Key="WarnLineBrush" Color="#66FBBF24"/>
 
-  <SolidColorBrush x:Key="OkBrush" Color="#047857"/>
-  <SolidColorBrush x:Key="OkSoftBrush" Color="#5CDCF5EA"/>
-  <SolidColorBrush x:Key="OkLineBrush" Color="#CC9FE3C6"/>
+  <SolidColorBrush x:Key="OkBrush" Color="#34D399"/>
+  <SolidColorBrush x:Key="OkSoftBrush" Color="#2634D399"/>
+  <SolidColorBrush x:Key="OkLineBrush" Color="#6634D399"/>
 
-  <!-- 弹层遮罩：偏暗的冷色，压暗极光但保留色调。 -->
-  <SolidColorBrush x:Key="ScrimBrush" Color="#660A1A2B"/>
+  <!-- 弹层遮罩：压暗极光但保留色调。 -->
+  <SolidColorBrush x:Key="ScrimBrush" Color="#99050A14"/>
 
 </ResourceDictionary>

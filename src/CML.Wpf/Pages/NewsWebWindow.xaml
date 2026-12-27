@@ -1,0 +1,100 @@
+<Window x:Class="CML.Wpf.Pages.NewsWebWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="CML 资讯"
+        Icon="/Assets/CML.ico"
+        Width="1120" Height="760" MinWidth="720" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None" ResizeMode="CanResize"
+        Background="{DynamicResource AppBgBrush}"
+        FontFamily="Microsoft YaHei UI"
+        Foreground="{StaticResource TextBrush}">
+
+    <!-- 启动器内置网页窗口：无边框自绘标题栏（后退/前进/刷新/标题/外部打开/关闭），内容区为 WebView2 -->
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="44" ResizeBorderThickness="6"
+                            CornerRadius="0" GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border Background="{DynamicResource AppBgBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 标题栏 -->
+            <Border Grid.Row="0" Background="{StaticResource GlassSidebarBrush}"
+                    BorderBrush="{StaticResource GlassBorderSoftBrush}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Style="{StaticResource WindowButton}" ToolTip="后退"
+                            Content="&#xE72B;" Click="Back_Click"/>
+                    <Button Grid.Column="1" Style="{StaticResource WindowButton}" ToolTip="前进"
+                            Content="&#xE72A;" Click="Forward_Click"/>
+                    <Button Grid.Column="2" Style="{StaticResource WindowButton}" ToolTip="刷新"
+                            Content="&#xE72C;" Click="Refresh_Click"/>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center"
+                                Margin="12,0,0,0">
+                        <Image Width="20" Height="20" Source="/Assets/CML.png">
+                            <Image.Clip>
+                                <RectangleGeometry Rect="0,0,20,20" RadiusX="6" RadiusY="6"/>
+                            </Image.Clip>
+                        </Image>
+                        <TextBlock x:Name="TitleText" FontSize="13" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" Margin="9,0,0,0"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="560" Text="Minecraft 资讯"/>
+                    </StackPanel>
+                    <Button Grid.Column="4" Style="{StaticResource WindowButton}" Width="Auto" Padding="10,0"
+                            ToolTip="在系统浏览器中打开" Content="在浏览器打开" FontSize="11.5"
+                            FontFamily="Microsoft YaHei UI" Click="OpenExternal_Click"/>
+                    <Button Grid.Column="5" Style="{StaticResource WindowButton}" ToolTip="最小化"
+                            Content="&#xE921;" Click="Minimize_Click"/>
+                    <Button Grid.Column="6" Style="{StaticResource WindowCloseButton}" ToolTip="关闭"
+                            Content="&#xE8BB;" Click="Close_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- 网页内容 -->
+            <Grid Grid.Row="1">
+                <wv2:WebView2 x:Name="Browser"/>
+
+                <!-- 加载中 -->
+                <Border x:Name="LoadingOverlay" Background="{DynamicResource AppBgBrush}">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="正在打开页面…" Style="{StaticResource TtH2}" HorizontalAlignment="Center"/>
+                        <ProgressBar IsIndeterminate="True" Width="220" Height="4" Margin="0,14,0,0"/>
+                        <TextBlock x:Name="LoadingUrlText" Style="{StaticResource TtMeta}"
+                                   HorizontalAlignment="Center" Margin="0,10,0,0" MaxWidth="560"
+                                   TextTrimming="CharacterEllipsis" Text=""/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 加载失败 -->
+                <Border x:Name="ErrorOverlay" Background="{DynamicResource AppBgBrush}" Visibility="Collapsed">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="520">
+                        <TextBlock Text="页面打开失败" Style="{StaticResource TtH1}" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="ErrorText" Style="{StaticResource TtCaption}" TextAlignment="Center"
+                                   Margin="0,10,0,0" TextWrapping="Wrap" Text=""/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+                            <Button Style="{StaticResource PrimaryButton}" Content="重试" Padding="22,8" Click="Refresh_Click"/>
+                            <Button Style="{StaticResource {x:Type Button}}" Content="在浏览器打开" Padding="16,8"
+                                    Margin="10,0,0,0" Click="OpenExternal_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

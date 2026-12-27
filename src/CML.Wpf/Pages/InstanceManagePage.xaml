@@ -9,15 +9,22 @@
         </Grid.RowDefinitions>
 
         <!-- 实例信息与操作 -->
-        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="18,14">
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="20,16">
             <Grid>
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center">
+                <Border Style="{StaticResource HeroIcon}" Width="52" Height="52" CornerRadius="15" Padding="12"
+                        VerticalAlignment="Center">
+                    <Path Stretch="Uniform" Fill="{StaticResource AccentPressBrush}"
+                          Data="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.31L18.5 8 12 11.7 5.5 8 12 4.31zM5 9.7l6 3.4v6.6l-6-3.4V9.7zm14 0v6.6l-6 3.4v-6.6l6-3.4z"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock x:Name="NameText" Style="{StaticResource TtH2}" VerticalAlignment="Center" Text="-"/>
+                        <TextBlock x:Name="NameText" Style="{StaticResource TtVersion}" FontSize="26"
+                                   HorizontalAlignment="Left" TextAlignment="Left" VerticalAlignment="Center" Text="-"/>
                         <Border Style="{StaticResource ChipAccent}" Margin="10,0,0,0" VerticalAlignment="Center">
                             <TextBlock x:Name="LoaderText" Foreground="{StaticResource AccentPressBrush}" FontSize="10.5"/>
                         </Border>
@@ -26,17 +33,17 @@
                             <TextBlock x:Name="BaseText" Foreground="{StaticResource Text2Brush}" FontSize="10.5"/>
                         </Border>
                     </StackPanel>
-                    <TextBlock x:Name="DirText" Style="{StaticResource TtMeta}" Margin="0,4,0,0"
+                    <TextBlock x:Name="DirText" Style="{StaticResource TtMeta}" Margin="0,2,0,0"
                                TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{StaticResource GhostButton}" Content="返回" Padding="12,5" FontSize="11.5"
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource GhostButton}" Content="返回" Padding="12,6" FontSize="11.5"
                             Click="Back_Click"/>
-                    <Button Style="{StaticResource GhostButton}" Content="重命名" Padding="12,5" FontSize="11.5"
+                    <Button Style="{StaticResource GhostButton}" Content="重命名" Padding="12,6" FontSize="11.5"
                             Margin="8,0,0,0" Click="Rename_Click"/>
-                    <Button Style="{StaticResource GhostButton}" Content="修改加载器" Padding="12,5" FontSize="11.5"
+                    <Button Style="{StaticResource GhostButton}" Content="修改加载器" Padding="12,6" FontSize="11.5"
                             Margin="8,0,0,0" Click="ModifyLoader_Click"/>
-                    <Button Style="{StaticResource DangerButton}" Content="删除实例" Padding="12,5" FontSize="11.5"
+                    <Button Style="{StaticResource DangerButton}" Content="删除实例" Padding="12,6" FontSize="11.5"
                             Margin="8,0,0,0" Click="Delete_Click"/>
                 </StackPanel>
             </Grid>

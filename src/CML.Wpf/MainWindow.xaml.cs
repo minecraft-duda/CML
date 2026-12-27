@@ -16,6 +16,7 @@ namespace CML.Wpf;
 // 「液态玻璃」主窗口（界面设计：clean，自 CML.App 的 Avalonia 设计转换而来）。 自带：无边框圆角窗口、侧边栏导航、页头、状态条、弹层宿主（登录/确认/错误）与下载悬浮窗。
 public partial class MainWindow : Window{
     private readonly LaunchPage _launch = new();
+    private readonly NewsPage _news = new();
     private readonly InstancePickerPage _instances = new();
     private readonly LaunchSettingsPage _launchSettings = new();
     private readonly DownloadPage _download = new();
@@ -42,6 +43,9 @@ public partial class MainWindow : Window{
     public MainWindow(){
         InitializeComponent();
         Toast.Attach(this); // 注册全局提示条宿主
+        var ver = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+        BrandVersionText.Text = $"v{ver?.ToString(3) ?? "0.0.2"} Beta";
+        HeaderDateText.Text = DateTime.Now.ToString("M月d日 dddd", new System.Globalization.CultureInfo("zh-CN"));
         ClipRootCorner();
         SizeChanged += (_, _) => ClipRootCorner();
         RestoreWindowSize();
@@ -96,7 +100,7 @@ public partial class MainWindow : Window{
     private void ClipRootCorner(){
         // 圆角窗口：把整个外壳按 14px 圆角裁剪，极光/内容不会溢出圆角
         RootBorder.Clip = new RectangleGeometry(
-            new Rect(0, 0, ActualWidth, ActualHeight), 14, 14);
+            new Rect(0, 0, ActualWidth, ActualHeight), 16, 16);
     }
 
     // ==================== 导航 ====================
@@ -114,6 +118,7 @@ public partial class MainWindow : Window{
             var (page, title, subtitle, navKey) = key switch
             {
                 "launch" => ((UserControl)_launch, "启动", "从这里进入你的世界", "launch"),
+                "news" => ((UserControl)_news, "资讯", "Minecraft 官方新闻与更新动态", "news"),
                 "instances" => ((UserControl)_instances, "实例选择", "管理已安装的游戏实例", ""),
                 "launchsettings" => ((UserControl)_launchSettings, "版本设置", "Java、分辨率与游戏目录", ""),
                 "download" => ((UserControl)_download, "下载游戏", "获取 Minecraft 版本与加载器", "download"),
@@ -129,7 +134,21 @@ public partial class MainWindow : Window{
             PageTitleText.Text = title;
             PageSubtitleText.Text = subtitle;
 
-            foreach(var radio in new[] { NavLaunch, NavDownload, NavMods, NavStorage, NavTools, NavSettings, NavAbout }){
+            // 页面切换过渡：淡入 + 轻微上移（220ms）
+            var translate = new System.Windows.Media.TranslateTransform(0, 10);
+            page.RenderTransform = translate;
+            page.Opacity = 0;
+            var duration = TimeSpan.FromMilliseconds(220);
+            var ease = new System.Windows.Media.Animation.CubicEase
+            {
+                EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut,
+            };
+            page.BeginAnimation(UIElement.OpacityProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(0, 1, duration) { EasingFunction = ease });
+            translate.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(10, 0, duration) { EasingFunction = ease });
+
+            foreach(var radio in new[] { NavLaunch, NavNews, NavDownload, NavMods, NavStorage, NavTools, NavSettings, NavAbout }){
                 var shouldBeChecked = radio.Tag as string == navKey && navKey.Length > 0;
                 if(radio.IsChecked != shouldBeChecked) radio.IsChecked = shouldBeChecked;
             }
@@ -181,9 +200,9 @@ public partial class MainWindow : Window{
         return type switch
         {
             ToastKind.Info => (Brush)res["AccentBrush"],
-            ToastKind.Success => new SolidColorBrush(Color.FromRgb(0x16, 0xA3, 0x4A)),
+            ToastKind.Success => new SolidColorBrush(Color.FromRgb(0x22, 0xC5, 0x5E)),
             ToastKind.Error => (Brush)res["DangerBrush"],
-            _ => new SolidColorBrush(Color.FromRgb(0xD9, 0x77, 0x06)),
+            _ => new SolidColorBrush(Color.FromRgb(0xF5, 0x9E, 0x0B)),
         };
     }
 

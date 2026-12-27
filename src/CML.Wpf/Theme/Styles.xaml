@@ -99,10 +99,10 @@
     <Setter Property="Background" Value="{StaticResource GlassBrush}"/>
     <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="CornerRadius" Value="16"/>
+    <Setter Property="CornerRadius" Value="18"/>
     <Setter Property="Effect">
       <Setter.Value>
-        <DropShadowEffect Color="#0B1220" BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.16"/>
+        <DropShadowEffect Color="#000000" BlurRadius="30" ShadowDepth="12" Direction="270" Opacity="0.38"/>
       </Setter.Value>
     </Setter>
   </Style>
@@ -119,7 +119,7 @@
         </Setter>
         <Setter Property="Effect">
           <Setter.Value>
-            <DropShadowEffect Color="#0B1220" BlurRadius="36" ShadowDepth="14" Direction="270" Opacity="0.2"/>
+            <DropShadowEffect Color="#000000" BlurRadius="38" ShadowDepth="16" Direction="270" Opacity="0.5"/>
           </Setter.Value>
         </Setter>
       </Trigger>
@@ -131,10 +131,10 @@
     <Setter Property="Background" Value="{StaticResource GlassStrongBrush}"/>
     <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="CornerRadius" Value="20"/>
+    <Setter Property="CornerRadius" Value="22"/>
     <Setter Property="Effect">
       <Setter.Value>
-        <DropShadowEffect Color="#0B1220" BlurRadius="40" ShadowDepth="14" Direction="270" Opacity="0.28"/>
+        <DropShadowEffect Color="#000000" BlurRadius="44" ShadowDepth="16" Direction="270" Opacity="0.55"/>
       </Setter.Value>
     </Setter>
   </Style>
@@ -144,7 +144,7 @@
     <Setter Property="Background" Value="{StaticResource GlassSoftBrush}"/>
     <Setter Property="BorderBrush" Value="{StaticResource GlassBorderSoftBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="CornerRadius" Value="14"/>
   </Style>
 
   <!-- 页头 / 状态栏这类「横条玻璃」：没有大落影，靠描边和底色分层 -->
@@ -1431,6 +1431,59 @@
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ==================== v0.0.2 现代化通用组件 ==================== -->
+  <!-- 图标底座：入口卡片 / 页面标题旁的方形图标容器（内容放 Path，Fill 用 AccentPressBrush） -->
+  <Style x:Key="IconTile" TargetType="Border">
+    <Setter Property="Width" Value="44"/>
+    <Setter Property="Height" Value="44"/>
+    <Setter Property="CornerRadius" Value="13"/>
+    <Setter Property="Background" Value="{StaticResource AccentGlassBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource AccentLineBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="11"/>
+  </Style>
+
+  <!-- 小号图标底座：分节标题用 -->
+  <Style x:Key="SectionIcon" TargetType="Border">
+    <Setter Property="Width" Value="30"/>
+    <Setter Property="Height" Value="30"/>
+    <Setter Property="CornerRadius" Value="9"/>
+    <Setter Property="Background" Value="{StaticResource AccentGlassBrush}"/>
+    <Setter Property="Padding" Value="7"/>
+  </Style>
+
+  <!-- 步骤序号圆点（内容放白色数字） -->
+  <Style x:Key="StepBadge" TargetType="Border">
+    <Setter Property="Width" Value="22"/>
+    <Setter Property="Height" Value="22"/>
+    <Setter Property="CornerRadius" Value="999"/>
+    <Setter Property="Background" Value="{StaticResource PrimaryFillBrush}"/>
+  </Style>
+
+  <!-- 页面 Hero 大标题（与首页版本大字同一套气质） -->
+  <Style x:Key="HeroTitle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="26"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+
+  <!-- 页面 Hero 右侧发光图标底座 -->
+  <Style x:Key="HeroIcon" TargetType="Border">
+    <Setter Property="Width" Value="62"/>
+    <Setter Property="Height" Value="62"/>
+    <Setter Property="CornerRadius" Value="18"/>
+    <Setter Property="Background" Value="{StaticResource AccentGlassBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource AccentLineBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="15"/>
+    <Setter Property="Effect">
+      <Setter.Value>
+        <DropShadowEffect Color="#22D3EE" BlurRadius="36" ShadowDepth="0" Opacity="0.55"/>
       </Setter.Value>
     </Setter>
   </Style>

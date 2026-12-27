@@ -54,7 +54,8 @@ public partial class StoragePage : UserControl, IStatusConsumer{
                 await Task.Run(() => Compute(gameDir, dataRoot));
 
             var total = versions + libraries + assets + others;
-            TotalChipText.Text = $"合计 {FormatSize(total)}（游戏数据）+ 缓存 {FormatSize(tempBytes)}";
+            HeroTotalText.Text = FormatSize(total);
+            TotalChipText.Text = $"游戏数据 {FormatSize(total)} · 可清理缓存 {FormatSize(tempBytes)}";
 
             double Share(long v) => total > 0 ? Math.Max(2, v * 100.0 / total) : 0;
             CategoryItems.ItemsSource = new[]

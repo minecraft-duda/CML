@@ -78,6 +78,11 @@ public partial class ModsPage : UserControl, IStatusConsumer{
         var sel = TargetVersionBox.SelectedItem as string;
         TargetVersionBox.ItemsSource = McVersion.Scan(AppConfig.Current.GameDir).Select(v => v.Name).ToList();
         if(sel is not null && TargetVersionBox.Items.Contains(sel)) TargetVersionBox.SelectedItem = sel;
+        else if(TargetVersionBox.Items.Count > 0){
+            // 默认选中当前实例，省得每次手动挑
+            var last = AppConfig.Current.LastInstanceId;
+            TargetVersionBox.SelectedItem = TargetVersionBox.Items.Contains(last) ? last : TargetVersionBox.Items[0];
+        }
     }
 
     // ---------- 搜索 ----------

@@ -1,77 +1,141 @@
-﻿<UserControl x:Class="CML.Wpf.Pages.AboutPage"
+<UserControl x:Class="CML.Wpf.Pages.AboutPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="760" HorizontalAlignment="Left" Margin="24,18,24,20">
+        <StackPanel MaxWidth="800" HorizontalAlignment="Left" Margin="24,16,24,20">
 
-            <Border Style="{StaticResource CardBorder}" Padding="24">
+            <!-- 品牌卡 -->
+            <Border Style="{StaticResource CardBorder}" Padding="26">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Image Width="52" Height="52" Source="/Assets/CML.png">
+                        <Image Width="72" Height="72" Source="/Assets/CML.png">
                             <Image.Clip>
-                                <RectangleGeometry Rect="0,0,52,52" RadiusX="14" RadiusY="14"/>
+                                <RectangleGeometry Rect="0,0,72,72" RadiusX="20" RadiusY="20"/>
                             </Image.Clip>
+                            <Image.Effect>
+                                <DropShadowEffect Color="#22D3EE" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
+                            </Image.Effect>
                         </Image>
-                        <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="CML" Style="{StaticResource TtH1}"/>
-                            <TextBlock Style="{StaticResource TtMeta}" Margin="0,3,0,0"
+                        <StackPanel Margin="18,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="CML" Style="{StaticResource TtVersion}" FontSize="36"
+                                       HorizontalAlignment="Left" TextAlignment="Left"/>
+                            <TextBlock Style="{StaticResource TtMeta}" Margin="0,0,0,0"
                                        Text="Cat Minecraft Launcher"/>
+                            <Border Style="{StaticResource ChipAccent}" Margin="0,9,0,0" HorizontalAlignment="Left">
+                                <TextBlock x:Name="VersionText" Foreground="{StaticResource AccentPressBrush}"
+                                           FontSize="11" FontWeight="Medium" Text="v0.0.2"/>
+                            </Border>
                         </StackPanel>
                     </StackPanel>
-                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,14,0,0" TextWrapping="Wrap"
-                               Text="一个 Minecraft 启动器：多实例管理、离线与微软登录、原版 / Fabric / Forge / NeoForge 一键安装、Mod 与整合包下载。"/>
-                    <Border Style="{StaticResource DividerBorder}" Margin="0,16"/>
-                    <TextBlock x:Name="VersionText" Style="{StaticResource TtMeta}" Text="v1.0.0"/>
-                    <TextBlock x:Name="EnvText" Style="{StaticResource TtCaption}" Margin="0,6,0,0"
-                               TextWrapping="Wrap" Foreground="{StaticResource Text3Brush}"/>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,16,0,0" TextWrapping="Wrap"
+                               Text="一个 Minecraft 启动器：多实例管理、离线与微软登录、原版 / Fabric / Forge / NeoForge 一键安装、Mod 与整合包下载、官方资讯与实用工具箱。"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Border Style="{StaticResource ChipBorder}">
+                            <TextBlock Text="多实例管理" Foreground="{StaticResource Text2Brush}" FontSize="10.5"/>
+                        </Border>
+                        <Border Style="{StaticResource ChipBorder}" Margin="6,0,0,0">
+                            <TextBlock Text="微软 / 离线登录" Foreground="{StaticResource Text2Brush}" FontSize="10.5"/>
+                        </Border>
+                        <Border Style="{StaticResource ChipBorder}" Margin="6,0,0,0">
+                            <TextBlock Text="Modrinth 资源" Foreground="{StaticResource Text2Brush}" FontSize="10.5"/>
+                        </Border>
+                        <Border Style="{StaticResource ChipBorder}" Margin="6,0,0,0">
+                            <TextBlock Text="资讯 · 日历 · 工具箱" Foreground="{StaticResource Text2Brush}" FontSize="10.5"/>
+                        </Border>
+                    </StackPanel>
+                    <Border Style="{StaticResource InsetBorder}" Padding="12,9" Margin="0,16,0,0">
+                        <TextBlock x:Name="EnvText" Style="{StaticResource TtMeta}" TextWrapping="Wrap" Text=""/>
+                    </Border>
                 </StackPanel>
             </Border>
 
+            <!-- 制作人员 -->
             <Border Style="{StaticResource CardBorder}" Padding="24" Margin="0,14,0,0">
                 <StackPanel>
-                    <TextBlock Text="制作人员" Style="{StaticResource TtH2}"/>
-                    <Grid Margin="0,12,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource SectionIcon}">
+                            <Path Stretch="Uniform" Fill="{StaticResource AccentPressBrush}"
+                                  Data="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </Border>
+                        <TextBlock Text="制作人员" Style="{StaticResource TtH2}" VerticalAlignment="Center"
+                                   Margin="10,0,0,0"/>
+                    </StackPanel>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="杜达" Style="{StaticResource TtH3}"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource TtCaption}" Margin="16,2,0,2"
-                                   Text="CML 的开发者！"/>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="clean" Style="{StaticResource TtH3}"
-                                   VerticalAlignment="Center" Margin="0,8,0,0"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource TtCaption}" Margin="16,10,0,2"
-                                   Text="提供界面 UI 设计和个性化主题！"/>
-
-                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal"
-                                    VerticalAlignment="Center" Margin="0,8,0,0">
-                            <Image Width="18" Height="18" Source="/Assets/PCL2.png">
+                    <Border Style="{StaticResource InsetBorder}" Padding="14,12" Margin="0,14,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Image Width="38" Height="38" Source="/Assets/杜达.jpg" Stretch="UniformToFill"
+                                   VerticalAlignment="Center">
                                 <Image.Clip>
-                                    <RectangleGeometry Rect="0,0,18,18" RadiusX="4" RadiusY="4"/>
+                                    <EllipseGeometry Center="19,19" RadiusX="19" RadiusY="19"/>
                                 </Image.Clip>
                             </Image>
-                            <TextBlock Text="PCL" Style="{StaticResource TtH3}"
-                                       VerticalAlignment="Center" Margin="8,0,0,0"/>
-                        </StackPanel>
-                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource TtCaption}" Margin="16,10,0,2"
-                                   TextWrapping="Wrap"
-                                   Text="借鉴了 PCL（Plain Craft Launcher）的部分开源源代码，致谢其开源贡献。"/>
-                    </Grid>
+                            <TextBlock Grid.Column="1" Text="杜达" Style="{StaticResource TtH3}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            <TextBlock Grid.Column="2" Style="{StaticResource TtCaption}" VerticalAlignment="Center"
+                                       Margin="14,0,0,0" Text="CML 的开发者！"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource InsetBorder}" Padding="14,12" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Image Width="38" Height="38" Source="/Assets/clean.jpg" Stretch="UniformToFill"
+                                   VerticalAlignment="Center">
+                                <Image.Clip>
+                                    <EllipseGeometry Center="19,19" RadiusX="19" RadiusY="19"/>
+                                </Image.Clip>
+                            </Image>
+                            <TextBlock Grid.Column="1" Text="clean" Style="{StaticResource TtH3}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            <TextBlock Grid.Column="2" Style="{StaticResource TtCaption}" VerticalAlignment="Center"
+                                       Margin="14,0,0,0" Text="提供界面 UI 设计和个性化主题！"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource InsetBorder}" Padding="14,12" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Image Width="42" Height="42" Source="/Assets/PCL2.png" Stretch="Uniform"
+                                   VerticalAlignment="Center">
+                                <Image.Effect>
+                                    <DropShadowEffect Color="#3B82F6" BlurRadius="16" ShadowDepth="0" Opacity="0.5"/>
+                                </Image.Effect>
+                            </Image>
+                            <TextBlock Grid.Column="1" Text="PCL" Style="{StaticResource TtH3}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            <TextBlock Grid.Column="2" Style="{StaticResource TtCaption}" VerticalAlignment="Center"
+                                       Margin="14,0,0,0" TextWrapping="Wrap"
+                                       Text="借鉴了 PCL（Plain Craft Launcher）的部分开源源代码，致谢其开源贡献。"/>
+                        </Grid>
+                    </Border>
                 </StackPanel>
             </Border>
 
+            <!-- 致谢与声明 -->
             <Border Style="{StaticResource CardBorder}" Padding="24" Margin="0,14,0,0">
                 <StackPanel>
-                    <TextBlock Text="致谢与声明" Style="{StaticResource TtH2}"/>
-                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,10,0,0" TextWrapping="Wrap"
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource SectionIcon}">
+                            <Path Stretch="Uniform" Fill="{StaticResource AccentPressBrush}"
+                                  Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </Border>
+                        <TextBlock Text="致谢与声明" Style="{StaticResource TtH2}" VerticalAlignment="Center"
+                                   Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource TtCaption}" Margin="0,14,0,0" TextWrapping="Wrap"
                                Text="下载镜像感谢 BMCLAPI（bmclapi2.bangbang93.com）与 MCIM（mod.mcimirror.top）提供加速服务。"/>
                     <TextBlock Style="{StaticResource TtCaption}" Margin="0,8,0,0" TextWrapping="Wrap"
                                Text="Minecraft 版权归 Mojang Studios / Microsoft 所有。CML 与之无隶属关系，不分发任何游戏文件，仅作为第三方启动器按官方清单下载资源。"/>

@@ -103,7 +103,7 @@ public partial class InstanceManagePage : UserControl, IStatusConsumer{
             return;
         }
         try{
-            RenameInstance(v, newName);
+            McVersion.Rename(v, newName);
             if(AppConfig.Current.LastInstanceId == v.Name){
                 AppConfig.Current.LastInstanceId = newName;
                 AppConfig.Current.Save();
@@ -203,30 +203,6 @@ public partial class InstanceManagePage : UserControl, IStatusConsumer{
         catch{
             return null;
         }
-    }
-
-    // 重命名实例目录，并同步改名 json/jar 文件、更新 json 内的 id。
-    private static void RenameInstance(McVersion v, string newName){
-        var newDir = Path.Combine(Path.GetDirectoryName(v.VersionDir)!, newName);
-        Directory.Move(v.VersionDir, newDir);
-
-        var oldJson = Path.Combine(newDir, v.Name + ".json");
-        var oldJar = Path.Combine(newDir, v.Name + ".jar");
-        var newJson = Path.Combine(newDir, newName + ".json");
-        var newJar = Path.Combine(newDir, newName + ".jar");
-
-        if(File.Exists(oldJson)){
-            var json = JsonNode.Parse(File.ReadAllText(oldJson)) as JsonObject;
-            if(json is not null){
-                json["id"] = newName;
-                File.WriteAllText(newJson, json.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
-                File.Delete(oldJson);
-            }
-            else{
-                File.Move(oldJson, newJson);
-            }
-        }
-        if(File.Exists(oldJar)) File.Move(oldJar, newJar);
     }
 
     private static string? PromptName(Window owner, string current){

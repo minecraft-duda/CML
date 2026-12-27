@@ -16,6 +16,7 @@ public sealed record VersionRow(string Id, string Type, DateTimeOffset ReleaseTi
 public partial class DownloadPage : UserControl, IStatusConsumer{
     private MainWindow? _window;
     private List<ManifestEntry> _manifest = [];
+    private string _autoName = ""; // 上次自动填入实例名框的版本号（用户改过就不再覆盖）
 
     private string Loader => (LoaderBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "vanilla";
 
@@ -67,7 +68,17 @@ public partial class DownloadPage : UserControl, IStatusConsumer{
         if(!IsLoaded) return;
         if(SelectedId is string id){
             SelectedVersionText.Text = id;
+            SyncInstanceName(id);
             if(Loader != "vanilla") await LoadSubVersionsAsync(id);
+        }
+    }
+
+    // 切换版本时同步默认实例名：用户手动改过则保留，不改动
+    private void SyncInstanceName(string id){
+        var current = InstanceNameBox.Text.Trim();
+        if(current.Length == 0 || current == _autoName){
+            _autoName = id;
+            InstanceNameBox.Text = id;
         }
     }
 
@@ -135,12 +146,36 @@ public partial class DownloadPage : UserControl, IStatusConsumer{
         await InstallVanillaAsync(id);
     }
 
-    // 安装完成后把「最后实例」指向本次新出现的实例目录。
-    private void RememberNewInstance(HashSet<string> before){
+    // 安装完成后把「最后实例」指向本次新出现的实例目录，并按用户填写的实例名重命名。
+    // excludeName：加载器安装时顺带创建的原版基础版本目录，不算本次新建的实例。
+    private void RememberNewInstance(HashSet<string> before, string? excludeName = null){
         var added = McVersion.Scan(AppConfig.Current.GameDir)
-            .FirstOrDefault(v => !before.Contains(v.Name));
+            .FirstOrDefault(v => !before.Contains(v.Name) && v.Name != excludeName);
         if(added is null) return;
-        AppConfig.Current.LastInstanceId = added.Name;
+
+        var finalName = added.Name;
+        var wanted = InstanceNameBox.Text.Trim();
+        if(wanted.Length > 0 && wanted != added.Name){
+            var invalid = McVersion.ValidateName(wanted);
+            if(invalid is not null){
+                Toast.Warning($"{invalid}，已保留默认名称 {added.Name}");
+            }
+            else if(Directory.Exists(Path.Combine(Path.GetDirectoryName(added.VersionDir)!, wanted))){
+                Toast.Warning($"已存在名为「{wanted}」的实例，已保留默认名称 {added.Name}");
+            }
+            else{
+                try{
+                    McVersion.Rename(added, wanted);
+                    finalName = wanted;
+                    CMLLog.Info($"新建实例已重命名为 {wanted}");
+                }
+                catch(Exception ex){
+                    Toast.Warning($"实例重命名为「{wanted}」失败，已保留名称 {added.Name}：{ex.Message}");
+                }
+            }
+        }
+
+        AppConfig.Current.LastInstanceId = finalName;
         AppConfig.Current.Save();
     }
 
@@ -198,7 +233,7 @@ public partial class DownloadPage : UserControl, IStatusConsumer{
                 _ => Task.CompletedTask,
             });
             _window?.SetStatus($"{mc} {Loader} {sub} 安装完成");
-            RememberNewInstance(before);
+            RememberNewInstance(before, mc);
             Toast.Success("安装完成，可到「启动」页开始游戏");
         }
         catch(OperationCanceledException){

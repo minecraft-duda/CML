@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
@@ -109,6 +110,39 @@ public sealed class McVersion{
             }
         }
         return list.OrderByDescending(v => v.ModifiedTime).ToList();
+    }
+
+    // 重命名实例目录，并同步改名 json/jar 文件、更新 json 内的 id。
+    public static void Rename(McVersion v, string newName){
+        var newDir = Path.Combine(Path.GetDirectoryName(v.VersionDir)!, newName);
+        Directory.Move(v.VersionDir, newDir);
+
+        var oldJson = Path.Combine(newDir, v.Name + ".json");
+        var oldJar = Path.Combine(newDir, v.Name + ".jar");
+        var newJson = Path.Combine(newDir, newName + ".json");
+        var newJar = Path.Combine(newDir, newName + ".jar");
+
+        if(File.Exists(oldJson)){
+            var json = JsonNode.Parse(File.ReadAllText(oldJson)) as JsonObject;
+            if(json is not null){
+                json["id"] = newName;
+                File.WriteAllText(newJson, json.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+                File.Delete(oldJson);
+            }
+            else{
+                File.Move(oldJson, newJson);
+            }
+        }
+        if(File.Exists(oldJar)) File.Move(oldJar, newJar);
+    }
+
+    // 校验实例名是否可用作目录名（非法字符 / 空 / 过长）；合法返回 null，否则返回原因。
+    public static string? ValidateName(string name){
+        if(string.IsNullOrWhiteSpace(name)) return "实例名称不能为空";
+        if(name.Length > 64) return "实例名称不能超过 64 个字符";
+        if(name is "." or ".." || name.EndsWith('.') || name.EndsWith(' ')) return "实例名称不能以点或空格结尾";
+        if(name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return "实例名称包含非法字符";
+        return null;
     }
 
     // 旧版本没有 javaVersion 字段，按 assetIndex 粗略推断 Java 大版本。
